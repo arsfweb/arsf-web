@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ARSF-WEB: Criação de sites profissionais, rápidos e com preço justo. Transforme sua presença digital hoje mesmo.">
+    <title>ARSF-WEB | Portfólio de Sites Profissionais</title>
+    
+    <!-- Fontes Google (Poppins para títulos, Inter para texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Ícones Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Variáveis e Reset --- */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --accent: #10b981;
+            --accent-dark: #059669;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--secondary);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+        }
+
+        /* --- Botões --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            width: 100%;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-main);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+            padding: 100px 0 80px 0;
+            text-align: center;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            background-color: #fef3c7;
+            color: #92400e;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid #fcd34d;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* --- Features --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* --- Guia Simplificado (NOVO) --- */
+        .guide-section {
+            background-color: #f0fdf4;
+            border-top: 1px solid #bbf7d0;
+            border-bottom: 1px solid #bbf7d0;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .guide-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .guide-emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .guide-summary {
+            margin-top: 40px;
+            background: var(--bg-white);
+            padding: 20px;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--accent);
+            font-weight: 600;
+            color: var(--secondary);
+            display: inline-block;
+        }
+
+        /* --- Portfolio --- */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid #e2e8f0;
+            background: var(--bg-white);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .portfolio-img {
+            height: 220px;
+            background-color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 3rem;
+            overflow: hidden;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-content {
+            padding: 25px;
+        }
+
+        .portfolio-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-content h3 {
+            margin-bottom: 10px;
+        }
+
+        /* --- Pricing --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border: 1px solid #e2e8f0;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin: 20px 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+
+        .pricing-features {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            color: var(--text-main);
+        }
+
+        .pricing-features i {
+            color: var(--accent);
+            margin-top: 4px;
+        }
+
+        /* --- Processo --- */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0 auto 20px auto;
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+        }
+
+        /* --- Domínio e Hospedagem --- */
+        .domain-section {
+            background-color: var(--bg-white);
+        }
+
+        .domain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .domain-card {
+            padding: 30px;
+            border-radius: var(--radius);
+            border: 2px solid #e2e8f0;
+            position: relative;
+        }
+
+        .domain-card.pro {
+            border-color: var(--accent);
+            background-color: #f0fdf4;
+        }
+
+        .domain-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .domain-card ul {
+            margin-top: 20px;
+        }
+
+        .domain-card li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+
+        .domain-tip {
+            margin-top: 40px;
+            background: #e0f2fe;
+            padding: 25px;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--primary);
+            text-align: left;
+        }
+
+        /* --- Depoimentos --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        /* --- Contato --- */
+        .contact-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%);
+            color: white;
+        }
+
+        .contact-section .section-title, 
+        .contact-section .section-subtitle {
+            color: white;
+        }
+
+        .contact-section .section-subtitle {
+            color: #cbd5e1;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: var(--radius);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-group select option {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .trust-badges span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #020617;
+            color: #94a3b8;
+            padding: 60px 0 30px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+                display: none;
+                gap: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">ARSF<span>-WEB</span></a>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" onclick="toggleMenu()">Início</a></li>
+                    <li><a href="#portfolio" onclick="toggleMenu()">Portfólio</a></li>
+                    <li><a href="#precos" onclick="toggleMenu()">Planos</a></li>
+                    <li><a href="#processo" onclick="toggleMenu()">Processo</a></li>
+                    <li><a href="#contato" onclick="toggleMenu()">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <span class="promo-badge">🔥 PROMOÇÃO DE LANÇAMENTO</span>
+            <h1>Transforme Visitantes em Clientes com um Site Profissional, Rápido e Acessível.</h1>
+            <p>Design moderno, entrega em até 2 dias úteis e preço justo. Junte-se a mais de 50 clientes satisfeitos em todo o Brasil.</p>
+            <div class="hero-buttons">
+                <a href="#contato" class="btn btn-primary"> Começar meu projeto agora</a>
+                <a href="#portfolio" class="btn btn-outline">📸 Ver portfólio de projetos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por que escolher -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center">Por que escolher a ARSF-WEB?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-coins"></i></div>
+                    <h3>Preço Justo</h3>
+                    <p>A partir de R$ 250,00. Sem letras miúdas, sem taxas escondidas e com total transparência.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Entrega Rápida</h3>
+                    <p>Seu site profissional no ar em até 2 dias úteis no plano Essencial.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>100% Responsivo</h3>
+                    <p>Seu site se adapta perfeitamente a celulares, tablets e computadores, garantindo a melhor experiência.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Suporte Humano</h3>
+                    <p>Atendimento direto e personalizado com quem realmente criou e entende do seu projeto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guia Simplificado -->
+    <section class="section-padding guide-section">
+        <div class="container">
+            <h2 class="section-title text-center">Como funciona um site? (Guia Simplificado)</h2>
+            <p class="section-subtitle text-center">Não se preocupe com termos técnicos. Pense no seu site como uma <strong>casa</strong>. Nós cuidamos de toda a construção para você.</p>
+            
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <span class="guide-emoji">🏠</span>
+                    <h3>O Site (A Casa)</h3>
+                    <p>É o visual e o conteúdo que seu cliente vê. Nós projetamos e construímos essa casa com design moderno, rápido e profissional.</p>
+                </div>
+                <div class="guide-card">
+                    <span class="guide-emoji"></span>
+                    <h3>O Domínio (O Endereço)</h3>
+                    <p>É o nome do seu negócio na internet (ex: <em>suaempresa.com.br</em>). Nós registramos e configuramos isso para você de forma simples.</p>
+                </div>
+                <div class="guide-card">
+                    <span class="guide-emoji">🌍</span>
+                    <h3>A Hospedagem (O Terreno)</h3>
+                    <p>É o espaço na internet onde seu site fica guardado 24h por dia. Oferecemos opções gratuitas de alta performance ou profissionais, já configuradas.</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <div class="guide-summary">
+                    ✅ Resumo: Você não precisa entender de tecnologia. Nós cuidamos de toda a parte técnica para você.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio com IMAGENS REAIS -->
+    <section id="portfolio" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center">Nossos Melhores Projetos</h2>
+            <p class="section-subtitle text-center">Conheça alguns dos sites que criamos para clientes reais e transformamos seus negócios.</p>
+            
+            <div class="portfolio-filters">
+                <button class="filter-btn active">Todos</button>
+                <button class="filter-btn">Restaurantes</button>
+                <button class="filter-btn">Saúde</button>
+                <button class="filter-btn">E-commerce</button>
+                <button class="filter-btn">Serviços</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- Burger House -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="imagens/burguer.jpg" alt="Site do Burger House - Restaurante de hambúrgueres artesanais">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Site Institucional</span>
+                        <h3>Burger House</h3>
+                        <p>Restaurante especializado em hambúrgueres artesanais com cardápio digital interativo.</p>
+                    </div>
+                </div>
+
+                <!-- Studio Bella -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="imagens/salao.jpg" alt="Site do Studio Bella - Salão de beleza">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Landing Page</span>
+                        <h3>Studio Bella</h3>
+                        <p>Salão de beleza com sistema de agendamento online integrado e galeria de cortes.</p>
+                    </div>
+                </div>
+
+                <!-- Clínica Saúde+ -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="imagens/clinica.jpg" alt="Site da Clínica Saúde+ - Clínica médica">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Site Completo</span>
+                        <h3>Clínica Saúde+</h3>
+                        <p>Clínica médica com captação de leads, blog de saúde e integração com convênios.</p>
+                    </div>
+                </div>
+
+                <!-- TechStore -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="imagens/ecommerce.jpg" alt="Site da TechStore - Loja virtual de tecnologia">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">E-commerce</span>
+                        <h3>TechStore</h3>
+                        <p>Loja virtual com catálogo de produtos, carrinho de compras e gateway de pagamento.</p>
+                    </div>
+                </div>
+
+                <!-- Auto Center -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="imagens/auto.jpg" alt="Site do Auto Center - Oficina mecânica">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Site Institucional</span>
+                        <h3>Auto Center</h3>
+                        <p>Oficina mecânica com formulário de orçamento online e mapa de localização.</p>
+                    </div>
+                </div>
+
+                <!-- ContMax -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <img src="imagens/escritorio.jpg" alt="Site do ContMax - Escritório contábil">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Site Corporativo</span>
+                        <h3>ContMax</h3>
+                        <p>Escritório contábil com área do cliente exclusiva e blog de dicas fiscais.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center" style="margin-top: 30px; color: var(--text-light);">
+                <i class="fas fa-info-circle"></i> Clique em qualquer projeto na versão final para ver detalhes, tecnologias e resultados.
+            </p>
+        </div>
+    </section>
+
+    <!-- Planos e Preços -->
+    <section id="precos" class="section-padding" style="background-color: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title text-center">Planos que cabem no seu orçamento</h2>
+            <p class="section-subtitle text-center">Transparência total. Escolha o pacote ideal para o momento do seu negócio.</p>
+            
+            <div class="pricing-grid">
+                <!-- Essencial -->
+                <div class="pricing-card">
+                    <h3>📄 Essencial</h3>
+                    <div class="price">R$ 250,00</div>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">⚡ Entrega: até 2 dias úteis</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Site institucional (1 página)</li>
+                        <li><i class="fas fa-check"></i> Design responsivo (Celular/PC)</li>
+                        <li><i class="fas fa-check"></i> Formulário de contato integrado</li>
+                        <li><i class="fas fa-check"></i> Botão direto para WhatsApp</li>
+                        <li><i class="fas fa-check"></i> 1 mês de suporte incluso</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-outline" style="width: 100%; justify-content: center;">Quero esse plano</a>
+                </div>
+
+                <!-- Profissional -->
+                <div class="pricing-card featured">
+                    <span class="popular-badge">🔥 MAIS VENDIDO</span>
+                    <h3>⭐ Profissional</h3>
+                    <div class="price">R$ 699,00</div>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">🚀 Entrega: até 5 dias úteis</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Site completo (até 5 páginas)</li>
+                        <li><i class="fas fa-check"></i> Blog ou vitrine de serviços</li>
+                        <li><i class="fas fa-check"></i> Otimização SEO básica (Google)</li>
+                        <li><i class="fas fa-check"></i> Galeria de imagens/produtos</li>
+                        <li><i class="fas fa-check"></i> 3 meses de suporte prioritário</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-primary" style="width: 100%; justify-content: center;">Garantir meu site agora</a>
+                </div>
+
+                <!-- E-commerce -->
+                <div class="pricing-card">
+                    <h3>🛒 E-commerce</h3>
+                    <div class="price" style="font-size: 2rem;">De <span style="text-decoration: line-through; color: #94a3b8;">R$ 1.499</span> por R$ 999,00</div>
+                    <p style="color: var(--text-light); font-size: 0.9rem;"> Entrega: até 7 dias úteis</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Loja virtual (até 50 produtos)</li>
+                        <li><i class="fas fa-check"></i> Catálogo digital completo</li>
+                        <li><i class="fas fa-check"></i> Integração com meios de pagamento</li>
+                        <li><i class="fas fa-check"></i> Carrinho de compras funcional</li>
+                        <li><i class="fas fa-check"></i> Treinamento de gerenciamento incluso</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-outline" style="width: 100%; justify-content: center;">Quero minha loja</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processo -->
+    <section id="processo" class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center">Como funciona nosso processo</h2>
+            <p class="section-subtitle text-center">Simples, rápido e 100% transparente. Sem burocracia.</p>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Briefing</h3>
+                    <p>Conversamos para conhecer seu negócio, seus objetivos e suas necessidades específicas.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Proposta</h3>
+                    <p>Enviamos um orçamento detalhado e um cronograma personalizado para sua aprovação.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Desenvolvimento</h3>
+                    <p>Criamos seu site com design moderno, código limpo e foco total na experiência do usuário.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Entrega + Suporte</h3>
+                    <p>Seu site vai ao ar! Você recebe um treinamento completo e garantia de 30 dias para ajustes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domínio e Hospedagem -->
+    <section class="section-padding domain-section">
+        <div class="container">
+            <h2 class="section-title text-center">Domínio e Hospedagem: Simples e Transparente</h2>
+            <p class="section-subtitle text-center">Muitos clientes nos perguntam: "O que mais eu preciso pagar além do site?". A resposta é: quase nada. Veja as opções:</p>
+            
+            <div class="domain-grid">
+                <div class="domain-card">
+                    <h3>🆓 Opção Gratuita</h3>
+                    <p>Seu site funcionará perfeitamente em um endereço como:</p>
+                    <code style="background: #f1f5f9; padding: 4px 8px; border-radius: 4px; display: block; margin: 10px 0; text-align: center;">seunegocio.netlify.app</code>
+                    <ul>
+                        <li><i class="fas fa-check" style="color: var(--accent);"></i> Custo zero de domínio e hospedagem.</li>
+                        <li><i class="fas fa-check" style="color: var(--accent);"></i> Ideal para validar seu negócio ou começar sem investimento extra.</li>
+                        <li><i class="fas fa-check" style="color: var(--accent);"></i> Mesmas funcionalidades de um site pago.</li>
+                    </ul>
+                </div>
+
+                <div class="domain-card pro">
+                    <span class="popular-badge" style="background: var(--accent);">Recomendado</span>
+                    <h3>💼 Opção Profissional</h3>
+                    <p>Seu site com endereço próprio e exclusivo:</p>
+                    <code style="background: #dcfce7; padding: 4px 8px; border-radius: 4px; display: block; margin: 10px 0; text-align: center;">www.suaempresa.com.br</code>
+                    <ul>
+                        <li><i class="fas fa-check" style="color: var(--accent);"></i> Domínio .com.br custa apenas ~R$ 35,00 <strong>por ano</strong> (pago ao Registro.br).</li>
+                        <li><i class="fas fa-check" style="color: var(--accent);"></i> <strong>Nós configuramos tudo</strong>, sem cobrar taxa extra de mão de obra.</li>
+                        <li><i class="fas fa-check" style="color: var(--accent);"></i> Transmite muito mais credibilidade e profissionalismo.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="domain-tip">
+                <p style="margin: 0; color: var(--secondary); font-weight: 500;">
+                    💡 <strong>Dica da ARSF-WEB:</strong> Utilizamos hospedagem gratuita de alta performance (como Netlify ou Vercel) para a maioria dos nossos clientes. Isso significa que, na prática, seu único custo extra será o registro anual do seu nome na internet (se desejar o .com.br). Para lojas virtuais com alto tráfego, orientamos sobre planos de hospedagem paga a partir de R$ 19,90/mês.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="section-padding" style="background-color: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title text-center">Quem já confiou na ARSF-WEB</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Em 3 dias meu site estava no ar. O investimento já se pagou no primeiro mês com novos agendamentos! Recomendo demais o trabalho."</p>
+                    <p class="testimonial-author">– Mariana S. (Studio Bella)</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Preço justo e suporte incrivelmente rápido. São profissionais sérios que entregam exatamente o que prometem, sem enrolação."</p>
+                    <p class="testimonial-author">– Carlos M. (TechStore)</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Achei que ter um site profissional era muito caro e complicado, mas a ARSF-WEB me mostrou que não. Melhor custo-benefício do mercado!"</p>
+                    <p class="testimonial-author">– Jéssica R. (Auto Center)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="section-padding contact-section">
+        <div class="container">
+            <h2 class="section-title text-center">Vamos criar seu site ainda hoje?</h2>
+            <p class="section-subtitle text-center">Preencha o formulário abaixo e entraremos em contato em até 2 horas úteis.</p>
+            
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Obrigado! Em um site real, isso enviaria os dados. Redirecionando para o WhatsApp...'); window.open('https://wa.me/5547996339806?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20a%20criação%20do%20meu%20site.', '_blank');">
+                <div class="form-group">
+                    <label for="nome">Seu Nome</label>
+                    <input type="text" id="nome" placeholder="Ex: João Silva" required>
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp</label>
+                    <input type="tel" id="whatsapp" placeholder="(00) 00000-0000" required>
+                </div>
+                <div class="form-group">
+                    <label for="plano">Qual plano você deseja?</label>
+                    <select id="plano" required>
+                        <option value="" disabled selected>Selecione uma opção...</option>
+                        <option value="essencial">Essencial (R$ 250) - 1 página</option>
+                        <option value="profissional">Profissional (R$ 699) - até 5 páginas</option>
+                        <option value="ecommerce">E-commerce (R$ 999) - Loja Virtual</option>
+                        <option value="duvida">Preciso de ajuda para escolher</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Conte um pouco sobre seu negócio (Opcional)</label>
+                    <textarea id="mensagem" rows="4" placeholder="Ex: Tenho uma padaria e quero um site para mostrar o cardápio..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Enviar e falar no WhatsApp
+                </button>
+                
+                <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: #94a3b8;">
+                    🔒 Seus dados estão seguros. Não enviamos spam.
+                </p>
+            </form>
+
+            <div class="trust-badges">
+                <span><i class="fas fa-shield-alt"></i> Garantia de Satisfação</span>
+                <span><i class="fas fa-file-invoice"></i> Nota Fiscal Emitida</span>
+                <span><i class="fas fa-headset"></i> Suporte Humano Real</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">ARSF<span>-WEB</span></a>
+                    <p>Sites profissionais com preço justo. Seu negócio merece estar online e vender todos os dias.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/5547996339806" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#portfolio">Portfólio</a></li>
+                        <li><a href="#precos">Planos e Preços</a></li>
+                        <li><a href="#processo">Como Funciona</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contato Direto</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope" style="margin-right: 8px;"></i> contato@arsfweb.com</li>
+                        <li><i class="fas fa-phone" style="margin-right: 8px;"></i> (47) 99633-9806</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> Atendimento em todo o Brasil</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 ARSF-WEB. Todos os direitos reservados. Tecnologia acessível para todos os negócios.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript para funcionalidades básicas -->
+    <script>
+        // Função para alternar o menu mobile
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Fechar o menu ao clicar em um link (para mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Efeito simples de filtro no portfólio (visual apenas para demonstração)
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
